@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Diagnóstico — Raio-X do Respeito no Casal</title>
+  <meta name="description" content="Diagnóstico rápido do respeito no casal. Resultado e devolutiva somente via WhatsApp." />
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#0f1a2f;
+      --card2:#0c162a;
+      --text:#e9eefc;
+      --muted:#b9c4e6;
+      --line:rgba(255,255,255,.10);
+      --accent:#37d0a6;
+      --danger:#ff6b6b;
+      --ok:#72ffb8;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 20% -10%, rgba(55,208,166,.25), transparent 60%),
+                  radial-gradient(900px 500px at 100% 0%, rgba(120,110,255,.18), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.35;
+    }
+    a{color:inherit}
+    .wrap{max-width:980px;margin:0 auto;padding:20px 14px 46px}
+    header{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:18px 16px;
+      box-shadow: var(--shadow);
+    }
+    .badge{
+      display:inline-flex;gap:8px;align-items:center;
+      font-size:12px;color:var(--muted);
+      border:1px solid var(--line);
+      padding:6px 10px;border-radius:999px;
+      background: rgba(255,255,255,.03);
+    }
+    h1{margin:10px 0 6px;font-size:22px}
+    p{margin:8px 0;color:var(--muted)}
+    .grid{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:12px;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card .head{
+      padding:14px 14px 10px;
+      background: rgba(255,255,255,.02);
+      border-bottom: 1px solid var(--line);
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+    }
+    .card .head h2{
+      margin:0;
+      font-size:16px;
+      letter-spacing:.2px;
+    }
+    .card .body{padding:12px 14px 14px}
+    .hint{font-size:12px;color:var(--muted)}
+    .q{
+      padding:12px 12px;
+      border:1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(0,0,0,.18);
+      margin:10px 0;
+    }
+    .q legend{
+      padding:0 6px;
+      font-weight:650;
+      color:var(--text);
+      font-size:14px;
+    }
+    fieldset{border:none;margin:0;padding:0}
+    .opts{display:grid;gap:8px;margin-top:8px}
+    label.opt{
+      display:flex;align-items:flex-start;gap:10px;
+      padding:10px 10px;
+      border:1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255,255,255,.03);
+      cursor:pointer;
+      transition: transform .06s ease, border-color .12s ease;
+    }
+    label.opt:hover{transform: translateY(-1px); border-color: rgba(55,208,166,.35)}
+    input[type="radio"]{margin-top:2px; accent-color: var(--accent)}
+    .row{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:10px;
+      margin-top:10px;
+    }
+    .bar{
+      height:10px;border-radius:999px;background: rgba(255,255,255,.06);
+      border:1px solid var(--line);
+      overflow:hidden;
+    }
+    .bar > span{
+      display:block;height:100%;
+      width:0%;
+      background: linear-gradient(90deg, rgba(55,208,166,.55), rgba(55,208,166,.95));
+      transition: width .2s ease;
+    }
+    .actions{
+      position: sticky;
+      bottom: 0;
+      margin-top: 14px;
+      padding:12px;
+      border-radius: var(--radius);
+      background: rgba(15,26,47,.86);
+      border:1px solid var(--line);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    button{
+      border:none;
+      border-radius: 14px;
+      padding:12px 14px;
+      font-weight:750;
+      cursor:pointer;
+      transition: transform .06s ease, opacity .12s ease;
+    }
+    button:active{transform: translateY(1px)}
+    .btnPrimary{
+      background: linear-gradient(90deg, rgba(55,208,166,.85), rgba(55,208,166,1));
+      color:#031018;
+    }
+    .btnGhost{
+      background: rgba(255,255,255,.06);
+      border:1px solid var(--line);
+      color:var(--text);
+    }
+    .msg{
+      font-size:13px;color:var(--muted);
+    }
+    .error{
+      color: var(--danger);
+      font-weight:650;
+      display:none;
+    }
+    .ok{
+      color: var(--ok);
+      font-weight:650;
+      display:none;
+    }
+    .mini{
+      font-size:12px;color:var(--muted);
+      border:1px dashed rgba(255,255,255,.18);
+      padding:10px;border-radius:12px;
+      background: rgba(0,0,0,.15);
+      word-break: break-word;
+    }
+    .split{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:10px;
+    }
+
+    @media (min-width: 860px){
+      .grid{grid-template-columns: 1fr}
+      .split{grid-template-columns: 1.2fr .8fr}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">🔎 Ferramenta • Raio-X do Respeito no Casal</div>
+      <h1>Diagnóstico Sistêmico + Emocional + Comportamental</h1>
+      <p>
+        Responda marcando a alternativa que mais se aproxima da sua realidade (últimos 30 dias).
+        <br />
+        <strong>Importante:</strong> o <strong>resultado completo</strong> e a <strong>devolutiva</strong> são enviados
+        <strong>somente pelo WhatsApp</strong> após você mandar suas respostas.
+      </p>
+    </header>
+
+    <form id="quiz" class="grid" novalidate>
+
+      <!-- ETAPA 1 -->
+      <section class="card" aria-labelledby="etapa1">
+        <div class="head">
+          <h2 id="etapa1">🔹 Etapa 1 — Termômetro do Respeito</h2>
+          <span class="hint">Sem texto livre • só assinalar</span>
+        </div>
+        <div class="body">
+
+          <fieldset class="q" data-q="q1">
+            <legend>1) Eu me sinto respeitado(a) nesse relacionamento:</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q1" value="3" required> Quase sempre</label>
+              <label class="opt"><input type="radio" name="q1" value="2"> Às vezes</label>
+              <label class="opt"><input type="radio" name="q1" value="1"> Raramente</label>
+              <label class="opt"><input type="radio" name="q1" value="0"> Quase nunca</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="q" data-q="q2">
+            <legend>2) Eu me sinto ouvido(a) quando falo:</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q2" value="3" required> Ele(a) escuta de verdade</label>
+              <label class="opt"><input type="radio" name="q2" value="2"> Escuta, mas minimiza</label>
+              <label class="opt"><input type="radio" name="q2" value="1"> Interrompe / se defende</label>
+              <label class="opt"><input type="radio" name="q2" value="0"> Me ignora ou muda de assunto</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="q" data-q="q3">
+            <legend>3) Eu sinto admiração pelo meu parceiro(a):</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q3" value="3" required> Sim, e demonstro</label>
+              <label class="opt"><input type="radio" name="q3" value="2"> Sim, mas anda abafada</label>
+              <label class="opt"><input type="radio" name="q3" value="1"> Não como antes</label>
+              <label class="opt"><input type="radio" name="q3" value="0"> Quase nenhuma hoje</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="q" data-q="q4">
+            <legend>4) Eu sinto que posso ser quem eu sou:</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q4" value="3" required> Sim, me sinto seguro(a)</label>
+              <label class="opt"><input type="radio" name="q4" value="2"> Depende do assunto</label>
+              <label class="opt"><input type="radio" name="q4" value="1"> Eu me censuro bastante</label>
+              <label class="opt"><input type="radio" name="q4" value="0"> Eu “pisso em ovos” o tempo todo</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="q" data-q="q5">
+            <legend>5) Eu me sinto prioridade:</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q5" value="3" required> Sim, nós nos escolhemos</label>
+              <label class="opt"><input type="radio" name="q5" value="2"> Às vezes sim, às vezes não</label>
+              <label class="opt"><input type="radio" name="q5" value="1"> Geralmente fico por último</label>
+              <label class="opt"><input type="radio" name="q5" value="0"> Me sinto sozinho(a) no relacionamento</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="q" data-q="q6">
+            <legend>6) A “nota” que eu acho que meu parceiro(a) daria pra mim seria:</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q6" value="3" required> Alta (ele(a) diria que eu sou “muito bom/boa”)</label>
+              <label class="opt"><input type="radio" name="q6" value="2"> Média (ele(a) diria “dá pro gasto”)</label>
+              <label class="opt"><input type="radio" name="q6" value="1"> Baixa (ele(a) reclamaria de muita coisa)</label>
+              <label class="opt"><input type="radio" name="q6" value="0"> Eu nem sei… a gente nem conversa sobre isso</label>
+            </div>
+          </fieldset>
+
+        </div>
+      </section>
+
+      <!-- ETAPA 2 -->
+      <section class="card" aria-labelledby="etapa2">
+        <div class="head">
+          <h2 id="etapa2">🔹 Etapa 2 — O que está faltando?</h2>
+          <span class="hint">Escolhas objetivas</span>
+        </div>
+        <div class="body">
+
+          <fieldset class="q" data-q="q7">
+            <legend>7) O que mais machuca hoje é:</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q7" value="2" required> Falta de respeito no jeito de falar</label>
+              <label class="opt"><input type="radio" name="q7" value="2"> Falta de presença / atenção</label>
+              <label class="opt"><input type="radio" name="q7" value="2"> Frieza / distância emocional</label>
+              <label class="opt"><input type="radio" name="q7" value="2"> Críticas, cobranças e implicâncias</label>
+              <label class="opt"><input type="radio" name="q7" value="2"> Falta de parceria no dia a dia</label>
+              <label class="opt"><input type="radio" name="q7" value="2"> Desconfiança / mentiras / quebra de combinado</label>
+            </div>
+            <div class="hint">*Essa pergunta serve para identificar a dor principal (não entra na pontuação final).</div>
+          </fieldset>
+
+          <fieldset class="q" data-q="q8">
+            <legend>8) Eu sinto falta de:</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q8" value="2" required> Carinho e afeto</label>
+              <label class="opt"><input type="radio" name="q8" value="2"> Conversa e conexão</label>
+              <label class="opt"><input type="radio" name="q8" value="2"> Reconhecimento e valorização</label>
+              <label class="opt"><input type="radio" name="q8" value="2"> Sexo com desejo e intimidade</label>
+              <label class="opt"><input type="radio" name="q8" value="2"> Leveza (rir junto, ser amigo)</label>
+              <label class="opt"><input type="radio" name="q8" value="2"> Segurança (sentir que posso contar)</label>
+            </div>
+            <div class="hint">*Identifica a necessidade central (não entra na pontuação final).</div>
+          </fieldset>
+
+          <fieldset class="q" data-q="q9">
+            <legend>9) Eu tenho medo de:</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q9" value="2" required> Ser abandonado(a) emocionalmente</label>
+              <label class="opt"><input type="radio" name="q9" value="2"> Ser trocado(a) ou traído(a)</label>
+              <label class="opt"><input type="radio" name="q9" value="2"> Falar e virar briga</label>
+              <label class="opt"><input type="radio" name="q9" value="2"> Não ser suficiente</label>
+              <label class="opt"><input type="radio" name="q9" value="2"> Viver assim pra sempre</label>
+              <label class="opt"><input type="radio" name="q9" value="2"> Virar “só pai e mãe” e perder o casal</label>
+            </div>
+            <div class="hint">*Mostra a ferida que está guiando o comportamento (não entra na pontuação final).</div>
+          </fieldset>
+
+          <fieldset class="q" data-q="q10">
+            <legend>10) Eu me calo quando:</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q10" value="2" required> Eu sinto que não adianta falar</label>
+              <label class="opt"><input type="radio" name="q10" value="2"> Eu tenho medo da reação dele(a)</label>
+              <label class="opt"><input type="radio" name="q10" value="2"> Eu não quero conflito</label>
+              <label class="opt"><input type="radio" name="q10" value="2"> Eu tenho medo de parecer fraco(a)</label>
+              <label class="opt"><input type="radio" name="q10" value="2"> Eu já tentei e não fui ouvido(a)</label>
+            </div>
+            <div class="hint">*Padrão de silêncio (não entra na pontuação final).</div>
+          </fieldset>
+
+          <fieldset class="q" data-q="q11">
+            <legend>11) Eu explodo quando:</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q11" value="2" required> Eu me sinto desrespeitado(a)</label>
+              <label class="opt"><input type="radio" name="q11" value="2"> Eu estou sobrecarregado(a)</label>
+              <label class="opt"><input type="radio" name="q11" value="2"> Eu sinto que estou sozinho(a)</label>
+              <label class="opt"><input type="radio" name="q11" value="2"> Eu me sinto ignorado(a)</label>
+              <label class="opt"><input type="radio" name="q11" value="2"> Eu percebo que fui injustiçado(a)</label>
+            </div>
+            <div class="hint">*Gatilho de explosão (não entra na pontuação final).</div>
+          </fieldset>
+
+        </div>
+      </section>
+
+      <!-- ETAPA 3 -->
+      <section class="card" aria-labelledby="etapa3">
+        <div class="head">
+          <h2 id="etapa3">🔹 Etapa 3 — Padrão Sistêmico</h2>
+          <span class="hint">História familiar (assinalar)</span>
+        </div>
+        <div class="body">
+
+          <fieldset class="q" data-q="q12">
+            <legend>12) Na casa onde eu cresci, o clima era:</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q12" value="2" required> Calmo e respeitoso</label>
+              <label class="opt"><input type="radio" name="q12" value="2"> Distante e frio</label>
+              <label class="opt"><input type="radio" name="q12" value="2"> Tenso e com brigas</label>
+              <label class="opt"><input type="radio" name="q12" value="2"> Imprevisível (uma hora bom, outra ruim)</label>
+            </div>
+            <div class="hint">*Contexto (não entra na pontuação final).</div>
+          </fieldset>
+
+          <fieldset class="q" data-q="q13">
+            <legend>13) Quem “mandava” mais na casa:</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q13" value="2" required> Pai</label>
+              <label class="opt"><input type="radio" name="q13" value="2"> Mãe</label>
+              <label class="opt"><input type="radio" name="q13" value="2"> Os dois se equilibravam</label>
+              <label class="opt"><input type="radio" name="q13" value="2"> Ninguém mandava (era bagunçado)</label>
+            </div>
+            <div class="hint">*Dinâmica de poder (não entra na pontuação final).</div>
+          </fieldset>
+
+          <fieldset class="q" data-q="q14">
+            <legend>14) Sobre respeito entre pai e mãe:</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q14" value="2" required> Havia respeito mútuo</label>
+              <label class="opt"><input type="radio" name="q14" value="2"> Um respeitava mais que o outro</label>
+              <label class="opt"><input type="radio" name="q14" value="2"> Quase não existia respeito</label>
+              <label class="opt"><input type="radio" name="q14" value="2"> Eu não sei / não lembro</label>
+            </div>
+            <div class="hint">*Referência afetiva (não entra na pontuação final).</div>
+          </fieldset>
+
+          <fieldset class="q" data-q="q15">
+            <legend>15) Eu me identifico mais com:</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q15" value="2" required> Eu repito padrões da minha casa</label>
+              <label class="opt"><input type="radio" name="q15" value="2"> Eu tento fazer o oposto (e me perco no caminho)</label>
+              <label class="opt"><input type="radio" name="q15" value="2"> Eu carrego “peso” que não é meu</label>
+              <label class="opt"><input type="radio" name="q15" value="2"> Meu relacionamento ativa feridas antigas</label>
+            </div>
+            <div class="hint">*Lealdade/padrão (não entra na pontuação final).</div>
+          </fieldset>
+
+          <fieldset class="q" data-q="q16">
+            <legend>16) Quando meu parceiro(a) faz algo, o que mais me ativa é:</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q16" value="2" required> Rejeição (me sinto descartado(a))</label>
+              <label class="opt"><input type="radio" name="q16" value="2"> Abandono (me sinto sozinho(a))</label>
+              <label class="opt"><input type="radio" name="q16" value="2"> Injustiça (me sinto desvalorizado(a))</label>
+              <label class="opt"><input type="radio" name="q16" value="2"> Humilhação (me sinto diminuído(a))</label>
+              <label class="opt"><input type="radio" name="q16" value="2"> Traição (me sinto enganado(a))</label>
+            </div>
+            <div class="hint">*Ferida dominante (não entra na pontuação final).</div>
+          </fieldset>
+
+        </div>
+      </section>
+
+      <!-- AÇÕES -->
+      <section class="actions" aria-live="polite">
+        <div class="split">
+          <div>
+            <div class="msg">
+              ✅ Ao finalizar, você vai gerar um <strong>código</strong> + suas respostas resumidas.
+              <br />
+              📲 Você só recebe o <strong>resultado completo</strong> depois de enviar isso no WhatsApp.
+            </div>
+
+            <div class="bar" aria-label="Progresso">
+              <span id="progressFill"></span>
+            </div>
+
+            <div class="error" id="err">Preencha todas as perguntas antes de continuar.</div>
+            <div class="ok" id="ok">Pronto! Agora toque em “Enviar no WhatsApp” para receber sua devolutiva.</div>
+          </div>
+
+          <div>
+            <div class="mini" id="payloadBox" style="display:none;"></div>
+          </div>
+        </div>
+
+        <button type="button" class="btnPrimary" id="btnGenerate">Gerar código e preparar envio</button>
+        <button type="button" class="btnGhost" id="btnWhats" disabled>Enviar no WhatsApp (receber resultado)</button>
+        <button type="button" class="btnGhost" id="btnReset">Limpar respostas</button>
+      </section>
+    </form>
+  </div>
+
+  <script>
+    // >>> CONFIG: seu WhatsApp (Brasil) <<<
+    const WHATSAPP_NUMBER_E164 = "5549998110445"; // 55 + DDD + número (sem espaços)
+
+    // Pontuação só para o "termômetro" (q1 a q6). As demais servem para diagnóstico qualitativo.
+    const SCORE_KEYS = ["q1","q2","q3","q4","q5","q6"];
+    const ALL_KEYS = ["q1","q2","q3","q4","q5","q6","q7","q8","q9","q10","q11","q12","q13","q14","q15","q16"];
+
+    const quiz = document.getElementById("quiz");
+    const btnGenerate = document.getElementById("btnGenerate");
+    const btnWhats = document.getElementById("btnWhats");
+    const btnReset = document.getElementById("btnReset");
+    const err = document.getElementById("err");
+    const ok = document.getElementById("ok");
+    const payloadBox = document.getElementById("payloadBox");
+    const progressFill = document.getElementById("progressFill");
+
+    function getAnswer(name){
+      const el = quiz.querySelector(`input[name="${name}"]:checked`);
+      return el ? el.value : null;
+    }
+
+    function countAnswered(){
+      let answered = 0;
+      ALL_KEYS.forEach(k => { if(getAnswer(k) !== null) answered++; });
+      return answered;
+    }
+
+    function updateProgress(){
+      const answered = countAnswered();
+      const pct = Math.round((answered / ALL_KEYS.length) * 100);
+      progressFill.style.width = pct + "%";
+    }
+
+    function computeScore(){
+      let sum = 0;
+      SCORE_KEYS.forEach(k => sum += Number(getAnswer(k)));
+      const max = SCORE_KEYS.length * 3;
+      const pct = Math.round((sum / max) * 100);
+
+      // Perfil interno (não mostra na página; vai no WhatsApp)
+      let perfil = "";
+      if(pct >= 75) perfil = "Base sólida (alto potencial de evolução)";
+      else if(pct >= 50) perfil = "Desgaste silencioso (atenção nos ruídos)";
+      else if(pct >= 25) perfil = "Disputa / tensão (precisa intervenção)";
+      else perfil = "Alerta emocional (risco de ruptura)";
+
+      return { sum, pct, perfil };
+    }
+
+    function genCode(){
+      // Código curto: data + score + random
+      const now = new Date();
+      const stamp = [
+        now.getFullYear(),
+        String(now.getMonth()+1).padStart(2,"0"),
+        String(now.getDate()).padStart(2,"0"),
+        String(now.getHours()).padStart(2,"0"),
+        String(now.getMinutes()).padStart(2,"0")
+      ].join("");
+      const rand = Math.random().toString(16).slice(2,6).toUpperCase();
+      return `RX-${stamp}-${rand}`;
+    }
+
+    function validateAll(){
+      for(const k of ALL_KEYS){
+        if(getAnswer(k) === null) return false;
+      }
+      return true;
+    }
+
+    function buildPayload(){
+      const score = computeScore();
+      const code = genCode();
+
+      // Resumo das escolhas (vai no WhatsApp)
+      const answers = {};
+      ALL_KEYS.forEach(k => answers[k] = getAnswer(k));
+
+      // Texto humano (compacto) para você receber e devolver com clareza
+      const lines = [];
+      lines.push(`🧾 *Raio-X do Respeito no Casal*`);
+      lines.push(`🔐 *Código:* ${code}`);
+      lines.push(`📊 *Termômetro (q1-q6):* ${score.pct}% (pontuação ${score.sum}/${SCORE_KEYS.length*3})`);
+      lines.push(`🧠 *Perfil automático:* ${score.perfil}`);
+      lines.push(`—`);
+      lines.push(`✅ *Minhas respostas (códigos):*`);
+      lines.push(`q1=${answers.q1}, q2=${answers.q2}, q3=${answers.q3}, q4=${answers.q4}, q5=${answers.q5}, q6=${answers.q6}`);
+      lines.push(`q7=${answers.q7}, q8=${answers.q8}, q9=${answers.q9}, q10=${answers.q10}, q11=${answers.q11}`);
+      lines.push(`q12=${answers.q12}, q13=${answers.q13}, q14=${answers.q14}, q15=${answers.q15}, q16=${answers.q16}`);
+      lines.push(`—`);
+      lines.push(`📩 Quero receber minha *devolutiva completa* e o *primeiro passo*.`);
+
+      const message = lines.join("\n");
+      return { code, message, score };
+    }
+
+    function setUIState(state, payloadText=""){
+      if(state === "error"){
+        err.style.display = "block";
+        ok.style.display = "none";
+        payloadBox.style.display = "none";
+        btnWhats.disabled = true;
+      }
+      if(state === "ready"){
+        err.style.display = "none";
+        ok.style.display = "block";
+        payloadBox.style.display = "block";
+        payloadBox.textContent = payloadText;
+        btnWhats.disabled = false;
+      }
+      if(state === "idle"){
+        err.style.display = "none";
+        ok.style.display = "none";
+        payloadBox.style.display = "none";
+        btnWhats.disabled = true;
+      }
+    }
+
+    // Event listeners
+    quiz.addEventListener("change", updateProgress);
+    updateProgress();
+
+    btnGenerate.addEventListener("click", () => {
+      updateProgress();
+      if(!validateAll()){
+        setUIState("error");
+        // Leva para a primeira pergunta faltando
+        for(const k of ALL_KEYS){
+          if(getAnswer(k) === null){
+            const field = quiz.querySelector(`[data-q="${k}"]`);
+            if(field) field.scrollIntoView({behavior:"smooth", block:"center"});
+            break;
+          }
+        }
+        return;
+      }
+      const payload = buildPayload();
+      const preview =
+        `✅ Código gerado.\n\n` +
+        `Copie este texto (ou apenas toque em “Enviar no WhatsApp”):\n\n` +
+        payload.message;
+
+      setUIState("ready", preview);
+
+      // prepara link do WhatsApp
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER_E164}?text=${encodeURIComponent(payload.message)}`;
+      btnWhats.dataset.href = waUrl;
+    });
+
+    btnWhats.addEventListener("click", () => {
+      const href = btnWhats.dataset.href;
+      if(!href) return;
+      window.open(href, "_blank");
+    });
+
+    btnReset.addEventListener("click", () => {
+      quiz.reset();
+      updateProgress();
+      setUIState("idle");
+      window.scrollTo({top:0, behavior:"smooth"});
+    });
+  </script>
+</body>
+</html>
